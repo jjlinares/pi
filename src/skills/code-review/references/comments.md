@@ -1,14 +1,29 @@
 # Comments
 
-Review comments and suppressions that hide unclear code. A comment explaining confusing code we own is usually a request to improve the code. Prefer names, types, structure, validation, and tests over prose.
+Review comments and suppressions that hide unclear code. Assume every comment should go. A comment explaining confusing code we own is a request to improve the code, not a reason to keep the prose.
 
-Useful investigation angles:
-- comments that narrate code, preserve dead code, justify workarounds, or compensate for poor structure
-- suppressions such as `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `noqa`, or `type: ignore`
-- `IMPORTANT`, `do not remove`, `fine for now`, and long justifications: treat them as leads, not proof; read the nearby code and its git history, and keep the comment only if the constraint holds today
+## Keep exceptions
 
-Keep legal headers, tool-consumed directives, public or app-facing contracts, current issue or ADR links, and verified constraints imposed by systems we cannot change. A narrow style-only suppression may stay. When unsure whether a keep applies, flag the comment for deletion.
+- Legal or license headers.
+- Non-obvious behavior forced by an external dependency, platform, vendor, or protocol we cannot change.
+- Tool-consumed directives, such as `prettier-ignore`.
+- Doc comments that define a public or app-facing API contract.
+- Issue, RFC, or ADR links that explain a constraint the code cannot express.
 
-For each finding, state whether the comment can simply go or requires reshaping the code it explains. Fix direction is the smallest root-cause change that makes the code clear without the comment. Never shorten a bad comment into a smaller excuse or add symptom guards. Fix correctness, security, and type-checker suppressions rather than replacing them with casts or broader suppressions. Encode important constraints in a type, boundary check, focused test, lint rule, or canonical document when cheap; otherwise keep the comment and note the open work. For protected files, such as generated code or applied migrations, point the fix at their source.
+When unsure whether an exception applies, flag the comment for deletion. A surprise in our own code is not an exception: flag the exact symbol for the rename, extraction, type, or redesign that makes the behavior obvious without prose.
 
-Plain deletions are P3. A suppression hiding a real error takes that error's severity.
+## Suppressions
+
+For `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `noqa`, `type: ignore`, and similar, look up the rule. A narrow suppression may stay only if its rule is faulty, pedantic, or style-only. If the rule catches real bugs or protects correctness, safety, or types, flag the suppression and the guilty symbol. Fix direction is fixing the error, not a cast or a broader suppression.
+
+## Claimed importance
+
+Treat `IMPORTANT`, `do not remove`, `too risky`, `fine for now`, and long justifications as leads, not proof. Read the nearby code. If the claim is not obvious there, trace the named symbol or call and its git history (`git log -S`, `git blame`). A comment stays only if it meets a keep exception and its claim holds today on a live code path. A long justification without a proven exception is a confession: flag it and the code it excuses.
+
+Comments that claim a constraint, such as `do not remove`, `do not change wording`, or `talk to X before changing`, need enforcement, not prose. Unless the constraint comes from something we cannot change, propose the cheapest encoding in scope: a type, runtime check, focused test, or lint rule. Without an encoding, flag the comment for deletion and note the constraint as unenforced.
+
+## Findings
+
+Every finding names code inside the reviewed scope and states a verified reason. For each, say whether the comment can simply go or the code it explains needs reshaping. Fix direction is the smallest root-cause change that makes the code clear without the comment: rename, extract, type, delete a dead path, drop a parameter, or call the real API. Never shorten a bad comment into a smaller excuse or add symptom guards. For protected files, such as generated code or applied migrations, point the fix at their source.
+
+Report all plain deletions as one P3 finding that lists every location. Give each reshape and suppression its own finding. A suppression hiding a real error takes that error's severity.
