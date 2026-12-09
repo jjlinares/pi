@@ -20,7 +20,7 @@ Requires Node.js and npm:
 ./install.sh
 ```
 
-This installs Pi, links `src/` resources into `~/.pi/agent`, and installs extension dependencies. Existing managed resources are backed up under `~/.local/state/pi/backups/`. Authentication, settings, sessions, and trust state are preserved.
+This installs Pi, links `src/` resources into `~/.pi/agent`, links `src/skills` to `~/.cursor/skills` as Cursor personal skills, and installs extension dependencies. Existing managed resources are backed up under `~/.local/state/pi/backups/`. Authentication, settings, sessions, and trust state are preserved.
 
 ## Dev Container Feature
 
