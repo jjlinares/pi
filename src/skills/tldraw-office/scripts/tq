@@ -1,5 +1,5 @@
 #!/bin/sh
-# tq — authenticated tldraw offline canvas API helper
+# tq — authenticated tldraw office canvas API helper
 # Usage: tq METHOD /path [body]
 set -eu
 

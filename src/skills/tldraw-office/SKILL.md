@@ -1,5 +1,5 @@
 ---
-name: tldraw-offline
+name: tldraw-office
 description: Create, inspect, edit, and script boards in the tldraw office desktop app (formerly tldraw offline) through its local agent API. Use for .tldraw or .tldr files, canvas diagrams, shape layout and connections, comments, or durable board scripts.
 ---
 
